@@ -1,0 +1,29 @@
+﻿<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>To Mo Studio · TikTok</title>
+<style>body{font:1.1rem/1.6 system-ui;color:#102954;background:#eff6ff;margin:15vh auto;padding:1rem;max-width:34rem}h1{font-size:1.6rem}</style>
+<h1>To Mo Studio · TikTok</h1>
+<p id="status">Hãy bắt đầu kết nối TikTok từ Postiz trên máy của bạn.</p>
+<script>
+(() => {
+  const input = new URLSearchParams(location.search);
+  history.replaceState(null, '', location.pathname);
+  const state = input.get('state');
+  const code = input.get('code');
+  if (input.has('error')) {
+    document.getElementById('status').textContent = 'TikTok chưa cấp quyền. Bạn có thể thử lại từ Postiz.';
+    return;
+  }
+  if (!state || !code || input.getAll('state').length !== 1 || input.getAll('code').length !== 1) return;
+  const target = new URL('http://localhost:4007/integrations/social/tiktok');
+  target.searchParams.set('code', code);
+  target.searchParams.set('state', state);
+  document.getElementById('status').textContent = 'Đang quay lại Postiz trên máy của bạn…';
+  location.replace(target.href);
+})();
+</script>
+</html>
